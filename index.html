@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBICS 2026 · TALPer 講稿發音練習</title>
+<meta name="description" content="TBICS 2026 TALPer / SRL 4L 研討會英文簡報發音練習工具">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   Design System
+   ════════════════════════════════════════════ */
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #16213e;
+  --bg-card: rgba(30, 30, 55, 0.7);
+  --bg-glass: rgba(30, 30, 55, 0.5);
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-medium: rgba(255,255,255,0.1);
+
+  --accent: #e94560;
+  --accent-glow: rgba(233, 69, 96, 0.25);
+  --gold: #f5a623;
+  --gold-dim: rgba(245, 166, 35, 0.15);
+  --green: #00d68f;
+  --green-dim: rgba(0, 214, 143, 0.15);
+  --blue: #4fc3f7;
+  --blue-dim: rgba(79, 195, 247, 0.12);
+  --purple: #b388ff;
+  --orange: #ff9800;
+  --red-alert: #ff5252;
+
+  --text-primary: #e8e8f0;
+  --text-secondary: rgba(232, 232, 240, 0.65);
+  --text-dim: rgba(232, 232, 240, 0.4);
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { font-size: 15px; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+
+/* ════════════════════════════════════════════
+   Layout
+   ════════════════════════════════════════════ */
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  grid-column: 1 / -1;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.header-logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.header-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.header-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Tab bar in header ── */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 3px;
+}
+.tab-btn {
+  padding: 7px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.06); }
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  padding: 16px 0;
+  height: calc(100vh - 58px);
+  position: sticky;
+  top: 58px;
+}
+.sidebar-section-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  padding: 12px 20px 6px;
+}
+.slide-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  position: relative;
+}
+.slide-item:hover { background: rgba(255,255,255,0.04); }
+.slide-item.active {
+  background: rgba(233, 69, 96, 0.08);
+  border-left-color: var(--accent);
+}
+.slide-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.slide-item.active .slide-num {
+  background: var(--accent);
+  color: #fff;
+}
+.slide-info {
+  flex: 1;
+  min-width: 0;
+}
+.slide-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slide-time {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+}
+.slide-item .warning-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red-alert);
+  flex-shrink: 0;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.slide-progress-mini {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 1px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.slide-progress-mini-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 1px;
+  transition: width 0.4s ease;
+}
+
+/* ── Main Content ── */
+.main {
+  padding: 24px 32px 32px;
+  overflow-y: auto;
+  height: calc(100vh - 58px);
+}
+
+/* ── Panel: practice ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ════════════════════════════════════════════
+   Practice Panel
+   ════════════════════════════════════════════ */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.slide-header-left h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slide-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+}
+.slide-header-left .target-time {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.slide-nav-btns {
+  display: flex;
+  gap: 8px;
+}
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.nav-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--accent); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* Warning banner */
+.warning-banner {
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.25);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  color: var(--red-alert);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.warning-banner .icon { font-size: 1.1rem; }
+
+/* ── Mode Toggle ── */
+.mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.mode-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.mode-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+.mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.mode-separator {
+  width: 1px;
+  height: 20px;
+  background: var(--border-medium);
+  margin: 0 4px;
+}
+
+/* ── Segments ── */
+.segments-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+.segment {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  position: relative;
+}
+.segment:hover { background: rgba(255,255,255,0.03); }
+.segment.active-segment {
+  background: rgba(233, 69, 96, 0.08);
+  border-color: rgba(233, 69, 96, 0.2);
+}
+.segment.playing {
+  background: rgba(79, 195, 247, 0.08);
+  border-color: rgba(79, 195, 247, 0.2);
+}
+.segment .en-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.segment .en-text .stress { color: var(--gold); font-weight: 700; }
+.segment .en-text .pause-mark {
+  color: var(--text-dim);
+  font-weight: 300;
+  margin: 0 2px;
+}
+.segment .en-text .pause-mark.major { color: var(--gold); }
+.segment .en-text .pause-mark.slide-break { color: var(--accent); }
+.segment .zh-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.segment .zh-text.hidden { display: none; }
+.segment .en-text.dictation-hidden {
+  filter: blur(8px);
+  user-select: none;
+  transition: filter 0.3s;
+}
+.segment .en-text.dictation-hidden:hover {
+  filter: blur(0);
+}
+.segment .segment-actions {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.segment:hover .segment-actions { opacity: 1; }
+.seg-action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.seg-action-btn:hover { background: var(--accent); color: #fff; }
+
+/* ── Keyword tooltip ── */
+.keyword-highlight {
+  position: relative;
+  border-bottom: 1px dashed var(--gold);
+  cursor: help;
+}
+.keyword-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  z-index: 50;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.keyword-highlight:hover .keyword-tooltip { display: block; }
+.keyword-tooltip .kw-syllable { color: var(--gold); font-weight: 600; }
+.keyword-tooltip .kw-stress { color: var(--accent); }
+.keyword-tooltip .kw-note { color: var(--text-secondary); margin-top: 2px; }
+
+/* ── Playback Controls ── */
+.controls-bar {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  color: var(--text-primary);
+}
+.ctrl-btn.primary {
+  background: var(--accent);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.ctrl-btn.primary:hover { transform: scale(1.05); }
+.ctrl-btn:not(.primary) { background: rgba(255,255,255,0.06); }
+.ctrl-btn:not(.primary):hover { background: rgba(255,255,255,0.12); }
+.ctrl-btn.active-toggle {
+  background: var(--blue);
+  color: #fff;
+}
+
+.speed-group {
+  display: flex;
+  gap: 3px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 3px;
+}
+.speed-btn {
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.speed-btn:hover { color: var(--text-primary); }
+.speed-btn.active { background: var(--gold); color: #000; }
+
+.ctrl-label {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.loop-count-input {
+  width: 42px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-medium);
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ── 10-Rep Progress ── */
+.progress-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.progress-section h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progress-bar-outer {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.72rem;
+}
+.progress-step:hover { background: rgba(255,255,255,0.06); }
+.progress-step .step-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.progress-step.done .step-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #000;
+}
+.progress-step .step-label {
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* ── Diagnostic ── */
+.diagnostic-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.diagnostic-toggle {
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.diagnostic-toggle:hover { background: rgba(255,255,255,0.03); }
+.diagnostic-toggle .chevron {
+  transition: transform 0.3s;
+  font-size: 0.8rem;
+}
+.diagnostic-toggle.open .chevron { transform: rotate(180deg); }
+.diagnostic-body {
+  display: none;
+  padding: 0 20px 20px;
+}
+.diagnostic-body.open { display: block; }
+.diag-field {
+  margin-bottom: 12px;
+}
+.diag-field label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.diag-field textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  resize: vertical;
+  min-height: 36px;
+  transition: border-color 0.2s;
+}
+.diag-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ════════════════════════════════════════════
+   Pronunciation Guide Panel
+   ════════════════════════════════════════════ */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.guide-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.guide-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.guide-card .gc-word {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.guide-card .gc-pron {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.guide-card .gc-note {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+.guide-card .gc-speak-btn {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-medium);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.guide-card .gc-speak-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.stat-card:hover { border-color: var(--blue); }
+.stat-card .sc-symbol {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--blue);
+  font-family: 'Inter', monospace;
+}
+.stat-card .sc-pron {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+/* Backup table */
+.backup-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  margin-bottom: 28px;
+}
+.backup-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  padding: 8px 14px;
+}
+.backup-table td {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  background: var(--bg-card);
+}
+.backup-table tr td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.backup-table tr td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.backup-table .original { color: var(--text-primary); font-weight: 500; }
+.backup-table .backup { color: var(--green); }
+
+/* ════════════════════════════════════════════
+   QA & Timing Panel
+   ════════════════════════════════════════════ */
+.qa-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.qa-question {
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+}
+.qa-question:hover { background: rgba(255,255,255,0.03); }
+.qa-question .qa-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.qa-answers {
+  display: none;
+  padding: 0 18px 16px;
+}
+.qa-answers.open { display: block; }
+.qa-answer-line {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.qa-answer-line:last-child { border: none; }
+.qa-answer-line .qa-en {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+.qa-answer-line .qa-zh {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.qa-answer-line .qa-speak {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-medium);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.qa-answer-line .qa-speak:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Timing table */
+.timing-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  margin-bottom: 24px;
+}
+.timing-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  padding: 8px 12px;
+}
+.timing-table td {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  background: var(--bg-card);
+}
+.timing-table tr td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.timing-table tr td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.timing-table .timing-note { color: var(--red-alert); font-size: 0.75rem; }
+.timing-table .total-row td {
+  background: rgba(233, 69, 96, 0.1);
+  font-weight: 700;
+}
+
+/* Pre-stage tips */
+.tips-list {
+  list-style: none;
+  margin-bottom: 24px;
+}
+.tips-list li {
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.tips-list .tip-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ════════════════════════════════════════════
+   Emergency backup callout
+   ════════════════════════════════════════════ */
+.emergency-callout {
+  background: rgba(245, 166, 35, 0.08);
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.emergency-callout h4 {
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.emergency-callout .backup-sentence {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.emergency-callout .number-tip {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  white-space: pre-line;
+}
+
+/* ════════════════════════════════════════════
+   Responsive
+   ════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: none;
+  }
+  .main {
+    padding: 16px;
+  }
+  .progress-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo">🎤</div>
+      <div>
+        <div class="header-title">TBICS 2026 · TALPer 講稿練習</div>
+        <div class="header-subtitle">發音 ‧ 跟讀 ‧ 診斷</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-panel="practice">📖 逐頁跟讀</button>
+        <button class="tab-btn" data-panel="guide">🔊 發音速查</button>
+        <button class="tab-btn" data-panel="reference">❓ Q&A / 時間</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Sidebar ── -->
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <!-- ── Main ── -->
+  <main class="main">
+    <!-- Practice Panel -->
+    <div class="panel active" id="panel-practice"></div>
+
+    <!-- Pronunciation Guide Panel -->
+    <div class="panel" id="panel-guide"></div>
+
+    <!-- QA & Timing Panel -->
+    <div class="panel" id="panel-reference"></div>
+  </main>
+</div>
+
+<script src="speech-data.js"></script>
+<script>
+// ════════════════════════════════════════════
+// App State
+// ════════════════════════════════════════════
+const state = {
+  currentSlide: 0,
+  currentSegment: -1,
+  speed: 1.0,
+  mode: 'read',       // read | shadow | dictation
+  showZh: true,
+  loopCount: 5,
+  isPlaying: false,
+  loopActive: false,
+  loopRemaining: 0
+};
+
+// ════════════════════════════════════════════
+// localStorage helpers
+// ════════════════════════════════════════════
+const STORAGE_KEY = 'tbics2026_progress';
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+
+function saveProgress(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function getSlideProgress(slideId) {
+  const p = loadProgress();
+  return p[`slide_${slideId}`] || { steps: [false,false,false,false,false,false,false,false,false,false], diag: {} };
+}
+
+function setSlideProgress(slideId, progress) {
+  const p = loadProgress();
+  p[`slide_${slideId}`] = progress;
+  saveProgress(p);
+}
+
+function getCompletedSteps(slideId) {
+  const sp = getSlideProgress(slideId);
+  return sp.steps.filter(Boolean).length;
+}
+
+// ════════════════════════════════════════════
+// TTS
+// ════════════════════════════════════════════
+function speak(text, rate = 1.0, onEnd = null) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate;
+  u.pitch = 1.0;
+  // Try to pick a good voice
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) ||
+                    voices.find(v => v.lang.startsWith('en-US')) ||
+                    voices.find(v => v.lang.startsWith('en'));
+  if (preferred) u.voice = preferred;
+  if (onEnd) u.onend = onEnd;
+  u.onerror = onEnd; // safety
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeaking() {
+  window.speechSynthesis.cancel();
+  state.isPlaying = false;
+  state.loopActive = false;
+}
+
+// ════════════════════════════════════════════
+// Render Sidebar
+// ════════════════════════════════════════════
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '<div class="sidebar-section-title">投影片導覽</div>';
+  SPEECH_DATA.slides.forEach((slide, i) => {
+    const isActive = i === state.currentSlide;
+    const completed = getCompletedSteps(slide.id);
+    const pct = (completed / 10) * 100;
+    const hasWarning = !!slide.warning;
+    html += `
+      <div class="slide-item ${isActive ? 'active' : ''}" data-index="${i}">
+        <div class="slide-num">${slide.id}</div>
+        <div class="slide-info">
+          <div class="slide-name">${slide.title}</div>
+          <div class="slide-time">${slide.targetTime}</div>
+          <div class="slide-progress-mini"><div class="slide-progress-mini-fill" style="width:${pct}%"></div></div>
+        </div>
+        ${hasWarning ? '<div class="warning-dot"></div>' : ''}
+      </div>`;
+  });
+  sb.innerHTML = html;
+  sb.querySelectorAll('.slide-item').forEach(el => {
+    el.addEventListener('click', () => {
+      state.currentSlide = parseInt(el.dataset.index);
+      state.currentSegment = -1;
+      stopSpeaking();
+      renderAll();
+    });
+  });
+}
+
+// ════════════════════════════════════════════
+// Render Practice Panel
+// ════════════════════════════════════════════
+function renderPauseText(pauseText) {
+  // Convert **bold** to stress spans, / // /// to pause marks
+  let html = pauseText;
+  // Bold → stress
+  html = html.replace(/\*\*(.+?)\*\*/g, '<span class="stress">$1</span>');
+  // /// → slide break
+  html = html.replace(/ ?\/{3}/g, ' <span class="pause-mark slide-break">///</span>');
+  // // → major pause
+  html = html.replace(/ ?\/{2}/g, ' <span class="pause-mark major">//</span>');
+  // / → minor pause
+  html = html.replace(/ ?\//g, ' <span class="pause-mark">/</span>');
+  return html;
+}
+
+function renderPracticePanel() {
+  const slide = SPEECH_DATA.slides[state.currentSlide];
+  const progress = getSlideProgress(slide.id);
+  const completedCount = progress.steps.filter(Boolean).length;
+  const pct = (completedCount / 10) * 100;
+
+  const stepLabels = [
+    '第 1 遍：看稿聽大意', '第 2 遍：看稿聽大意',
+    '第 3 遍：標記音節重音', '第 4 遍：標記音節重音',
+    '第 5 遍：逐句跟讀', '第 6 遍：逐句跟讀',
+    '第 7 遍：遮中文跟讀', '第 8 遍：遮中文跟讀',
+    '第 9 遍：不看稿聽', '第 10 遍：錄音輸出'
+  ];
+
+  let html = '';
+
+  // Slide header
+  html += `
+    <div class="slide-header">
+      <div class="slide-header-left">
+        <h2><span class="slide-badge">Slide ${slide.id}</span> ${slide.title}</h2>
+        <div class="target-time">⏱ 目標時間：${slide.targetTime}　|　${slide.segments.length} 句</div>
+      </div>
+      <div class="slide-nav-btns">
+        <button class="nav-btn" id="prevSlide" ${state.currentSlide === 0 ? 'disabled' : ''}>◀</button>
+        <button class="nav-btn" id="nextSlide" ${state.currentSlide === SPEECH_DATA.slides.length - 1 ? 'disabled' : ''}>▶</button>
+      </div>
+    </div>`;
+
+  // Warning
+  if (slide.warning) {
+    html += `<div class="warning-banner"><span class="icon">⚠️</span> ${slide.warning}</div>`;
+  }
+
+  // Emergency backup for slide 11/12
+  if (slide.id === 11 || slide.id === 12) {
+    html += `
+      <div class="emergency-callout">
+        <h4>💡 備案句（臨場緊張時可用）</h4>
+        <div class="backup-sentence">"${SPEECH_DATA.emergencyBackup}"</div>
+        <div class="number-tip">${SPEECH_DATA.numberTip}</div>
+      </div>`;
+  }
+
+  // Mode bar
+  html += `
+    <div class="mode-bar">
+      <button class="mode-btn ${state.mode === 'read' ? 'active' : ''}" data-mode="read">📖 閱讀</button>
+      <button class="mode-btn ${state.mode === 'shadow' ? 'active' : ''}" data-mode="shadow">🎯 跟讀</button>
+      <button class="mode-btn ${state.mode === 'dictation' ? 'active' : ''}" data-mode="dictation">✍️ 聽寫</button>
+      <div class="mode-separator"></div>
+      <button class="mode-btn ${state.showZh ? 'active' : ''}" id="toggleZh">中文 ${state.showZh ? 'ON' : 'OFF'}</button>
+    </div>`;
+
+  // Segments
+  html += '<div class="segments-container" id="segmentsContainer">';
+  slide.segments.forEach((seg, i) => {
+    const isActive = i === state.currentSegment;
+    const enClass = state.mode === 'dictation' ? 'en-text dictation-hidden' : 'en-text';
+    const zhClass = state.showZh ? 'zh-text' : 'zh-text hidden';
+
+    // Build keyword-enhanced text
+    let enHtml = renderPauseText(seg.pauseText);
+    // Inject keyword tooltips
+    seg.keywords.forEach(kw => {
+      const tooltip = `<span class="keyword-tooltip"><div class="kw-syllable">${kw.syllables}</div><div class="kw-stress">重音：${kw.stress}</div>${kw.note ? `<div class="kw-note">${kw.note}</div>` : ''}</span>`;
+      // Wrap the keyword in pauseText output
+      const kwRegex = new RegExp(`(${kw.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      enHtml = enHtml.replace(kwRegex, `<span class="keyword-highlight">$1${tooltip}</span>`);
+    });
+
+    html += `
+      <div class="segment ${isActive ? 'active-segment' : ''}" data-seg="${i}">
+        <div class="${enClass}">${enHtml}</div>
+        <div class="${zhClass}">${seg.zh}</div>
+        <div class="segment-actions">
+          <button class="seg-action-btn" title="播放此句" data-action="play" data-seg="${i}">🔊</button>
+          <button class="seg-action-btn" title="循環播放" data-action="loop" data-seg="${i}">🔁</button>
+        </div>
+      </div>`;
+  });
+  html += '</div>';
+
+  // Controls bar
+  html += `
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="btnPlayAll" title="播放全部">▶</button>
+        <button class="ctrl-btn" id="btnStop" title="停止">⏹</button>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="btnPrevSeg" title="上一句">⏮</button>
+        <button class="ctrl-btn" id="btnNextSeg" title="下一句">⏭</button>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">語速</span>
+        <div class="speed-group">
+          <button class="speed-btn ${state.speed === 0.5 ? 'active' : ''}" data-speed="0.5">0.5x</button>
+          <button class="speed-btn ${state.speed === 0.75 ? 'active' : ''}" data-speed="0.75">0.75x</button>
+          <button class="speed-btn ${state.speed === 1.0 ? 'active' : ''}" data-speed="1">1.0x</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">循環次數</span>
+        <input type="number" class="loop-count-input" id="loopCountInput" value="${state.loopCount}" min="1" max="20">
+      </div>
+    </div>`;
+
+  // 10-rep progress
+  html += `
+    <div class="progress-section">
+      <h3>📊 練習進度 (${completedCount}/10)</h3>
+      <div class="progress-bar-outer"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <div class="progress-steps">
+        ${stepLabels.map((label, i) => `
+          <div class="progress-step ${progress.steps[i] ? 'done' : ''}" data-step="${i}">
+            <div class="step-check">${progress.steps[i] ? '✓' : ''}</div>
+            <div class="step-label">${label}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+
+  // Diagnostic
+  const diag = progress.diag || {};
+  html += `
+    <div class="diagnostic-section">
+      <div class="diagnostic-toggle" id="diagToggle">
+        <span>🩺 口說診斷表</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="diagnostic-body" id="diagBody">
+        <div class="diag-field">
+          <label>我卡住的字</label>
+          <textarea data-diag="stuck">${diag.stuck || ''}</textarea>
+        </div>
+        <div class="diag-field">
+          <label>我聽不清楚的字</label>
+          <textarea data-diag="unclear">${diag.unclear || ''}</textarea>
+        </div>
+        <div class="diag-field">
+          <label>我念太快的地方</label>
+          <textarea data-diag="toofast">${diag.toofast || ''}</textarea>
+        </div>
+        <div class="diag-field">
+          <label>我需要加停頓的地方</label>
+          <textarea data-diag="pauses">${diag.pauses || ''}</textarea>
+        </div>
+        <div class="diag-field">
+          <label>下一輪要重練的 3 個點</label>
+          <textarea data-diag="redo">${diag.redo || ''}</textarea>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('panel-practice').innerHTML = html;
+  bindPracticeEvents(slide);
+}
+
+function bindPracticeEvents(slide) {
+  // Nav
+  document.getElementById('prevSlide')?.addEventListener('click', () => {
+    if (state.currentSlide > 0) { state.currentSlide--; state.currentSegment = -1; stopSpeaking(); renderAll(); }
+  });
+  document.getElementById('nextSlide')?.addEventListener('click', () => {
+    if (state.currentSlide < SPEECH_DATA.slides.length - 1) { state.currentSlide++; state.currentSegment = -1; stopSpeaking(); renderAll(); }
+  });
+
+  // Mode buttons
+  document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => { state.mode = btn.dataset.mode; renderPracticePanel(); });
+  });
+  document.getElementById('toggleZh')?.addEventListener('click', () => { state.showZh = !state.showZh; renderPracticePanel(); });
+
+  // Speed
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.speed = parseFloat(btn.dataset.speed); renderPracticePanel(); });
+  });
+
+  // Loop count
+  document.getElementById('loopCountInput')?.addEventListener('change', e => {
+    state.loopCount = parseInt(e.target.value) || 5;
+  });
+
+  // Segment click
+  document.querySelectorAll('.segment').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.seg-action-btn')) return;
+      state.currentSegment = parseInt(el.dataset.seg);
+      highlightSegment(state.currentSegment);
+    });
+  });
+
+  // Segment action buttons
+  document.querySelectorAll('.seg-action-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const segIdx = parseInt(btn.dataset.seg);
+      const seg = slide.segments[segIdx];
+      if (btn.dataset.action === 'play') {
+        state.currentSegment = segIdx;
+        highlightSegment(segIdx);
+        speak(seg.en, state.speed);
+      } else if (btn.dataset.action === 'loop') {
+        state.currentSegment = segIdx;
+        highlightSegment(segIdx);
+        loopSegment(seg.en, state.loopCount);
+      }
+    });
+  });
+
+  // Play all
+  document.getElementById('btnPlayAll')?.addEventListener('click', () => {
+    stopSpeaking();
+    if (state.mode === 'shadow') {
+      playShadowMode(slide, 0);
+    } else {
+      playAllSegments(slide, 0);
+    }
+  });
+  document.getElementById('btnStop')?.addEventListener('click', stopSpeaking);
+
+  // Prev/Next segment
+  document.getElementById('btnPrevSeg')?.addEventListener('click', () => {
+    if (state.currentSegment > 0) {
+      state.currentSegment--;
+      highlightSegment(state.currentSegment);
+      speak(slide.segments[state.currentSegment].en, state.speed);
+    }
+  });
+  document.getElementById('btnNextSeg')?.addEventListener('click', () => {
+    if (state.currentSegment < slide.segments.length - 1) {
+      state.currentSegment++;
+      highlightSegment(state.currentSegment);
+      speak(slide.segments[state.currentSegment].en, state.speed);
+    }
+  });
+
+  // Progress steps
+  document.querySelectorAll('.progress-step').forEach(el => {
+    el.addEventListener('click', () => {
+      const stepIdx = parseInt(el.dataset.step);
+      const progress = getSlideProgress(slide.id);
+      progress.steps[stepIdx] = !progress.steps[stepIdx];
+      setSlideProgress(slide.id, progress);
+      renderPracticePanel();
+      renderSidebar();
+    });
+  });
+
+  // Diagnostic toggle
+  document.getElementById('diagToggle')?.addEventListener('click', () => {
+    const toggle = document.getElementById('diagToggle');
+    const body = document.getElementById('diagBody');
+    toggle.classList.toggle('open');
+    body.classList.toggle('open');
+  });
+
+  // Diagnostic save
+  document.querySelectorAll('.diag-field textarea').forEach(ta => {
+    ta.addEventListener('blur', () => {
+      const progress = getSlideProgress(slide.id);
+      if (!progress.diag) progress.diag = {};
+      progress.diag[ta.dataset.diag] = ta.value;
+      setSlideProgress(slide.id, progress);
+    });
+  });
+}
+
+function highlightSegment(idx) {
+  document.querySelectorAll('.segment').forEach((el, i) => {
+    el.classList.toggle('active-segment', i === idx);
+  });
+  // Scroll into view
+  const activeEl = document.querySelector('.segment.active-segment');
+  if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function playAllSegments(slide, idx) {
+  if (idx >= slide.segments.length) { state.isPlaying = false; return; }
+  state.isPlaying = true;
+  state.currentSegment = idx;
+  highlightSegment(idx);
+  speak(slide.segments[idx].en, state.speed, () => {
+    if (!state.isPlaying) return;
+    setTimeout(() => playAllSegments(slide, idx + 1), 300);
+  });
+}
+
+function playShadowMode(slide, idx) {
+  if (idx >= slide.segments.length) { state.isPlaying = false; return; }
+  state.isPlaying = true;
+  state.currentSegment = idx;
+  highlightSegment(idx);
+  speak(slide.segments[idx].en, state.speed, () => {
+    if (!state.isPlaying) return;
+    // Shadow pause: 2 seconds for learner to repeat
+    setTimeout(() => {
+      if (!state.isPlaying) return;
+      playShadowMode(slide, idx + 1);
+    }, 2000);
+  });
+}
+
+function loopSegment(text, count) {
+  if (count <= 0) { state.loopActive = false; return; }
+  state.loopActive = true;
+  speak(text, state.speed, () => {
+    if (!state.loopActive) return;
+    setTimeout(() => loopSegment(text, count - 1), 800);
+  });
+}
+
+// ════════════════════════════════════════════
+// Render Guide Panel
+// ════════════════════════════════════════════
+function renderGuidePanel() {
+  const g = SPEECH_DATA.pronunciationGuide;
+  let html = '';
+
+  // Proper nouns
+  html += '<div class="section-title">🏷️ 人名 / 專有名詞（16 個）</div>';
+  html += '<div class="guide-grid">';
+  g.properNouns.forEach(item => {
+    html += `
+      <div class="guide-card" onclick="speak('${item.word.replace(/'/g, "\\'")}', 0.8)">
+        <div class="gc-word">${item.word}</div>
+        <div class="gc-pron">${item.pronunciation}</div>
+        <div class="gc-note">${item.note}</div>
+        <button class="gc-speak-btn" onclick="event.stopPropagation(); speak('${item.word.replace(/'/g, "\\'")}', 0.6)">🔊 慢速</button>
+      </div>`;
+  });
+  html += '</div>';
+
+  // Statistics
+  html += '<div class="section-title">📊 統計數字唸法</div>';
+  html += `<div style="background: var(--gold-dim); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 14px; font-size: 0.82rem; color: var(--gold);">
+    💡 口訣：小數點後「一位一位唸」，不要唸成整數。<br>
+    ✅ "four point seven one" &nbsp;&nbsp; ❌ "four point seventy-one"
+  </div>`;
+  html += '<div class="stat-grid">';
+  g.statistics.forEach(item => {
+    html += `
+      <div class="stat-card" onclick="speak('${item.pronunciation.replace(/'/g, "\\'")}', 0.75)">
+        <div class="sc-symbol">${item.symbol}</div>
+        <div class="sc-pron">${item.pronunciation}</div>
+      </div>`;
+  });
+  html += '</div>';
+
+  // Tricky phrases
+  html += '<div class="section-title">⚡ 容易唸錯的短句</div>';
+  html += '<div class="guide-grid">';
+  g.trickyPhrases.forEach(item => {
+    html += `
+      <div class="guide-card" onclick="speak('${item.phrase.replace(/'/g, "\\'")}', 0.75)">
+        <div class="gc-word">${item.phrase}</div>
+        <div class="gc-pron">${item.pronunciation}</div>
+        ${item.backup ? `<div class="gc-note">備案：${item.backup}</div>` : ''}
+      </div>`;
+  });
+  html += '</div>';
+
+  // Backup words
+  html += '<div class="section-title">🔄 備案替換詞（臨場忘詞時用）</div>';
+  html += '<table class="backup-table"><thead><tr><th>原詞</th><th>備案簡單版</th></tr></thead><tbody>';
+  g.backupWords.forEach(item => {
+    html += `<tr><td class="original">${item.original}</td><td class="backup">${item.backup}</td></tr>`;
+  });
+  html += '</tbody></table>';
+
+  document.getElementById('panel-guide').innerHTML = html;
+}
+
+// ════════════════════════════════════════════
+// Render Reference Panel
+// ════════════════════════════════════════════
+function renderReferencePanel() {
+  let html = '';
+
+  // Q&A
+  html += '<div class="section-title">❓ 問答 Q&A 小抄（6 題）</div>';
+  SPEECH_DATA.qaCheatSheet.forEach(qa => {
+    html += `
+      <div class="qa-card">
+        <div class="qa-question" data-qa="${qa.id}">
+          <span class="qa-num">Q${qa.id}</span>
+          <span>${qa.question}</span>
+        </div>
+        <div class="qa-answers" id="qa-answers-${qa.id}">
+          ${qa.answers.map(a => `
+            <div class="qa-answer-line">
+              <div class="qa-en">${a.en}</div>
+              <div class="qa-zh">${a.zh}</div>
+              <button class="qa-speak" onclick="speak('${a.en.replace(/'/g, "\\'")}', 0.85)">🔊 播放</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+  });
+
+  // Timing
+  html += '<div class="section-title" style="margin-top: 28px;">⏱ 時間掌控表</div>';
+  html += '<table class="timing-table"><thead><tr><th>Slide</th><th>主題</th><th>目標時間</th><th>備註</th></tr></thead><tbody>';
+  SPEECH_DATA.timingTable.forEach(row => {
+    const isTotal = row.slide === 'total';
+    html += `<tr class="${isTotal ? 'total-row' : ''}">
+      <td>${row.slide}</td><td>${row.title}</td><td>${row.time}</td>
+      <td class="timing-note">${row.note}</td>
+    </tr>`;
+  });
+  html += `<tr class="total-row"><td></td><td><strong>總計</strong></td><td><strong>≈ 14:15</strong></td><td class="timing-note">留 45 秒緩衝</td></tr>`;
+  html += '</tbody></table>';
+
+  // Pre-stage tips
+  html += '<div class="section-title">🧘 上台前 30 秒心理提示</div>';
+  html += '<ul class="tips-list">';
+  const tipIcons = ['🫁', '⏸️', '👉', '🤔', '💬'];
+  SPEECH_DATA.preStageTips.forEach((tip, i) => {
+    html += `<li><span class="tip-icon">${tipIcons[i] || '💡'}</span>${tip}</li>`;
+  });
+  html += '</ul>';
+
+  document.getElementById('panel-reference').innerHTML = html;
+
+  // QA toggle
+  document.querySelectorAll('.qa-question').forEach(el => {
+    el.addEventListener('click', () => {
+      const answersEl = document.getElementById(`qa-answers-${el.dataset.qa}`);
+      answersEl.classList.toggle('open');
+    });
+  });
+}
+
+// ════════════════════════════════════════════
+// Tab switching
+// ════════════════════════════════════════════
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`panel-${btn.dataset.panel}`).classList.add('active');
+  });
+});
+
+// ════════════════════════════════════════════
+// Render All
+// ════════════════════════════════════════════
+function renderAll() {
+  renderSidebar();
+  renderPracticePanel();
+  renderGuidePanel();
+  renderReferencePanel();
+}
+
+// Init: wait for voices to load
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+  // Force load
+  window.speechSynthesis.getVoices();
+}
+renderAll();
+</script>
+</body>
+</html>
